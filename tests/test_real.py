@@ -17,7 +17,7 @@ class Real(unittest.TestCase):
     def setUpClass(cls):
         import cv2
         import insightface
-        from castspot.core import Castspot
+        from castspot.core import CastSpot
         from castspot.engine import InsightFace
         cls.cv2 = cv2
         cls.pics = os.path.join(os.path.dirname(insightface.__file__), "data", "images")
@@ -46,7 +46,7 @@ class Real(unittest.TestCase):
 
             def portraits(self, pid, folder):
                 return files[pid]
-        cls.spot = Castspot(home=cls.home, engine=cls.engine, tmdb=Tmdb())
+        cls.spot = CastSpot(home=cls.home, engine=cls.engine, tmdb=Tmdb())
         cls.spot.prepare("movie", 1)
 
     def test_every_face_in_the_frame_is_named_as_itself(self):

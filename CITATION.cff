@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use castspot, please cite it as below."
-title: "castspot: naming actors in film frames among the film's own cast"
+message: "If you use CastSpot, please cite it as below."
+title: "CastSpot: naming actors in film frames among the film's own cast"
 abstract: "Names the actors in a film frame by matching face embeddings only against the film's billed cast from TMDB, with a calibrated threshold, near-tie reporting and a leave-one-out check."
 type: software
 authors:
@@ -9,7 +9,7 @@ authors:
 license: Apache-2.0
 version: 0.1.0
 date-released: 2026-12-29
-repository-code: "https://github.com/praveenchandrahas/castspot"
+repository-code: "https://github.com/praveenchandrahas/CastSpot"
 keywords:
   - face recognition
   - actor recognition

@@ -1,8 +1,8 @@
-# castspot
+# CastSpot
 
 **Name the actors in a film frame by matching faces only against that film's own billed cast.**
 
-Pause a film, hand castspot the frame and the film's TMDB id, and it tells you who's on screen:
+Pause a film, hand CastSpot the frame and the film's TMDB id, and it tells you who's on screen:
 
 ```
 $ castspot who movie 280 frame.jpg
@@ -11,15 +11,15 @@ On screen: Linda Hamilton (Sarah Connor) · Edward Furlong (John Connor)
 
 It's an "X-Ray" (Prime Video's name for it) for your own films. It runs on your computer, frames never leave it, and
 it needs no training and no labelled data. Use it from the command line, from Python, or as a small JSON-lines service
-that a player or media app starts when it needs it.
+that a player or media app starts when it needs it. The project is CastSpot; its command and its Python package are `castspot`.
 
-> **Research use only, as shipped.** castspot's code is Apache-2.0. The face models it uses by default, InsightFace's
+> **Research use only, as shipped.** CastSpot's code is Apache-2.0. The face models it uses by default, InsightFace's
 > `buffalo_l`, are licensed by InsightFace for **non-commercial research only**. See [Licences](#licences).
 
 ## Why it works with no training
 
 General face recognition asks "who, among everyone, is this?". That's hard, and it's a tool for identifying people,
-which castspot isn't trying to be. castspot asks a much smaller question: **which of this film's fifteen billed actors
+which CastSpot isn't trying to be. CastSpot asks a much smaller question: **which of this film's fifteen billed actors
 is this?** The film is already known (your library knows what's playing), and TMDB knows who is in it. So:
 
 - the candidates are about fifteen people, not millions, and a plain similarity threshold separates them;
@@ -50,7 +50,7 @@ memory while loaded.
 Python 3.10 or newer.
 
 ```
-pip install "castspot[insightface] @ git+https://github.com/praveenchandrahas/castspot"
+pip install "castspot[insightface] @ git+https://github.com/praveenchandrahas/CastSpot"
 ```
 
 The first run downloads InsightFace's `buffalo_l` models (about 280 MB) into `~/.cache/castspot/models`. You also need
@@ -73,9 +73,9 @@ Series work the same way with `tv` and the series' id; the cast is the series' c
 From Python:
 
 ```python
-from castspot import Castspot
+from castspot import CastSpot
 
-spot = Castspot()
+spot = CastSpot()
 spot.prepare("movie", 280)
 r = spot.who("frame.jpg", "movie", 280)
 print(r["caption"])                  # On screen: Linda Hamilton (Sarah Connor) · Edward Furlong (John Connor)
@@ -92,7 +92,7 @@ It leaves after five minutes without a request (`--idle`), so the models' memory
 {"op": "follow", "kind": "movie", "id": 280, "person": 2713, "images": ["t1.jpg", "t2.jpg"], "min_h": 24}
 ```
 
-With mpv, a key that saves the frame (`screenshot-to-file /tmp/frame.jpg video`) and sends it to castspot, then
+With mpv, a key that saves the frame (`screenshot-to-file /tmp/frame.jpg video`) and sends it to CastSpot, then
 `show-text` with the caption, puts the names on the screen itself. [Foyer](https://github.com/praveenchandrahas/foyer),
 where this method started, does that on pause, and uses the follow mode to make a reel of one actor's scenes across a
 library.
@@ -122,14 +122,14 @@ person's checking; a proper benchmark (labelled frames from many films) hasn't b
 
 ## Responsible use
 
-castspot only ever chooses among the credited cast of the film you say the frame is from, and names nobody else. It
+CastSpot only ever chooses among the credited cast of the film you say the frame is from, and names nobody else. It
 has no gallery of the public, it doesn't search for a person across the web, and it keeps nothing but the cast's
 public TMDB portraits and the vectors made from them. Don't point it at footage of private people: a home video has no
 cast list, and the method has nothing to offer there.
 
 ## Licences
 
-- **castspot's code:** [Apache License 2.0](LICENSE).
+- **CastSpot's code:** [Apache License 2.0](LICENSE).
 - **The default face models:** InsightFace's code is MIT, but its pretrained models, `buffalo_l` included, are for
   [non-commercial research only](https://github.com/deepinsight/insightface#license); a commercial licence is
   available from InsightFace. They are not part of this repository; InsightFace downloads them onto your computer.
@@ -142,7 +142,7 @@ cast list, and the method has nothing to offer there.
 
 ## Related work
 
-**Research on naming people in films and TV.** castspot's idea, using the cast list as the set of answers and actor
+**Research on naming people in films and TV.** CastSpot's idea, using the cast list as the set of answers and actor
 photos as the only labels, has a long history:
 
 - Everingham, Sivic and Zisserman, *"Hello! My name is... Buffy" – Automatic naming of characters in TV video* (BMVC 2006), and [*Taking the bite out of automated naming of characters in TV video*](https://eprints.whiterose.ac.uk/7889/) (Image and Vision Computing, 2009): names from aligned subtitles and transcripts.
@@ -164,12 +164,12 @@ cast. Requests for the same on your own library come up regularly for Plex, Emby
 
 **Open source.**
 
-- [InsightFace](https://github.com/deepinsight/insightface): the detection and recognition models castspot uses.
+- [InsightFace](https://github.com/deepinsight/insightface): the detection and recognition models CastSpot uses.
 - [WhosOnScreen](https://github.com/rohanrjoshii/WhosOnScreen) (MIT): a Chrome extension that does much the same for streaming sites in the browser: SCRFD and ArcFace on-device, a cast index per title built from TMDB, subtitles as a fallback.
 - [face-recognition-in-movies](https://github.com/kuzmoyev/face-recognition-in-movies): a console application using the `face_recognition` library, TMDB casts and photos, producing an annotated video and a timeline of appearances.
 - [Actor-Recognition-In-Movies](https://github.com/mju-oss-project-team-shh/Actor-Recognition-In-Movies): recognises actors in clips and stills against a crawled dataset of actor photos.
 
-What castspot adds: it is a small, documented, tested building block for a home library rather than a research system
+What CastSpot adds: it is a small, documented, tested building block for a home library rather than a research system
 or a whole application. It uses current models, a calibrated closed-set rule with "A or B" for near ties, a
 leave-one-out check you can run on any film, a follow mode for thumbnails, and a service mode for players.
 

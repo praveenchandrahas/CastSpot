@@ -1,4 +1,4 @@
-"""castspot's command line.
+"""CastSpot's command line.
 
   castspot find "Terminator 2" --year 1991          find a film's TMDB id
   castspot prepare movie 280                        fetch its cast and portraits, make the vectors (once)
@@ -16,8 +16,8 @@ from . import __version__
 
 
 def _spot(args):
-    from .core import Castspot
-    return Castspot(home=args.home)
+    from .core import CastSpot
+    return CastSpot(home=args.home)
 
 
 def _kind(s):

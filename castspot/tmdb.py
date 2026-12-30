@@ -12,7 +12,7 @@ import urllib.request
 
 API = "https://api.themoviedb.org/3"
 IMAGES = "https://image.tmdb.org/t/p/h632"
-UA = "castspot (+https://github.com/praveenchandrahas/castspot)"
+UA = "CastSpot (+https://github.com/praveenchandrahas/CastSpot)"
 SAFE = re.compile(r"^/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$")
 CAST = 15           # the billed cast looked at; further down the list people are rarely on screen long
 PORTRAITS = 8

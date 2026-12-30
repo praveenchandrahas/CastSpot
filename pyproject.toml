@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "castspot"
+name = "CastSpot"
 version = "0.1.0"
 description = "Name the actors in a film frame by matching faces only against that film's own billed cast (TMDB), offline."
 readme = "README.md"
@@ -30,8 +30,8 @@ insightface = ["insightface>=0.7", "onnxruntime>=1.16", "opencv-python-headless>
 castspot = "castspot.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/praveenchandrahas/castspot"
-Issues = "https://github.com/praveenchandrahas/castspot/issues"
+Homepage = "https://github.com/praveenchandrahas/CastSpot"
+Issues = "https://github.com/praveenchandrahas/CastSpot/issues"
 
 [tool.setuptools]
 packages = ["castspot"]
