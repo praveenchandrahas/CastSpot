@@ -179,3 +179,14 @@ Version 0.1.0, written with an AI assistant (Claude, Anthropic). The method has 
 on one library (Ubuntu, CPU only). This package was split out of it: its tests pass with a stand-in model and, with
 the real models, on InsightFace's sample pictures. The TMDB calls are tested against recorded-style answers, not the
 live API. Not tried on Windows or macOS, or with a GPU.
+
+**On the author's laptop, 2026-12-30** (Ubuntu, 8 CPU threads, no GPU). `CASTSPOT_REAL=1 python -m unittest
+tests.test_real` passed: the six faces named as themselves (0.970–0.995), 24 of 24 portraits right when left out, a
+stranger at 0.14. Against the live TMDB API, for The Martian (movie 286217): `castspot prepare` readied the 15 billed
+cast members (94 portrait faces, about two minutes), and `castspot eval` named 94 of 94 portraits right, none as "A or
+B". The first two attempts at `prepare` died on a connection reset by TMDB partway through; requests are now made up
+to four times, and the third attempt carried on from the portraits already fetched. `castspot who` on eight frames
+taken from the film at 15-minute steps (HDR frames, not tone-mapped, so dim): it gave one name for a man alone at a
+podium, three names for three men at a desk, one name each in a wide press-conference shot and in an office scene
+with two men in front, and nobody for a face in profile, the back of a head and two shots without people. Whether
+those six names are the right people has not been checked by a person yet.

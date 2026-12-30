@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -53,6 +54,37 @@ class Cast(unittest.TestCase):
             {"id": 7, "name": "S", "order": 0, "roles": [{"character": "Sheriff"}]}]}}))
         self.assertEqual(t.cast("tv", 9), [{"id": 7, "name": "S", "character": "Sheriff", "profile_path": None}])
         self.assertEqual(t.open.seen[0].get_header("Authorization"), "Bearer tok")
+
+    def test_a_dropped_connection_is_asked_again_and_a_404_is_not(self):
+        good, calls, waits = Opener({"/movie/5/credits": CREDITS}), [], []
+
+        def flaky(req, timeout=None):
+            calls.append(req)
+            if len(calls) < 3:
+                raise urllib.error.URLError(ConnectionResetError(104, "Connection reset by peer"))
+            return good(req, timeout)
+        t = TMDB(key="k", opener=flaky)
+        t.sleep = waits.append
+        self.assertEqual(len(t.cast("movie", 5)), 15)
+        self.assertEqual(waits, [1, 2])
+
+        def gone(req, timeout=None):
+            calls.append(req)
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b""))
+        t, n = TMDB(key="k", opener=gone), len(calls)
+        t.sleep = waits.append
+        with self.assertRaisesRegex(TMDBError, "404"):
+            t.cast("movie", 6)
+        self.assertEqual(len(calls) - n, 1)
+
+        def down(req, timeout=None):
+            calls.append(req)
+            raise urllib.error.URLError("no route")
+        t, n = TMDB(key="k", opener=down), len(calls)
+        t.sleep = lambda s: None
+        with self.assertRaises(TMDBError):
+            t.cast("movie", 6)
+        self.assertEqual(len(calls) - n, 4)
 
     def test_no_key_says_how_to_get_one(self):
         with self.assertRaisesRegex(TMDBError, "TMDB_API_KEY"):

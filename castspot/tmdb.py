@@ -5,6 +5,8 @@ are fetched; no frame is ever sent anywhere."""
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -14,6 +16,7 @@ UA = "castspot (+https://github.com/praveenchandrahas/castspot)"
 SAFE = re.compile(r"^/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$")
 CAST = 15           # the billed cast looked at; further down the list people are rarely on screen long
 PORTRAITS = 8
+TRIES = 4           # a request is made this many times before a dropped connection, a 429 or a 5xx is given up on
 
 
 class TMDBError(OSError):
@@ -25,6 +28,22 @@ class TMDB:
         self.key = key if key is not None else os.environ.get("TMDB_API_KEY", "")
         self.token = token if token is not None else os.environ.get("TMDB_READ_TOKEN", "")
         self.open = opener or urllib.request.urlopen
+        self.sleep = time.sleep
+
+    def fetch(self, req, read):
+        """read(response) for the request, asked again (after 1, 2, 4 s) when the connection drops or TMDB answers
+        429 or 5xx. Preparing a film makes over a hundred requests, and one reset mustn't lose the lot."""
+        for n in range(TRIES):
+            try:
+                with self.open(req, timeout=30) as r:
+                    return read(r)
+            except urllib.error.HTTPError as e:
+                if (e.code != 429 and e.code < 500) or n == TRIES - 1:
+                    raise
+            except (urllib.error.URLError, ConnectionError, TimeoutError):
+                if n == TRIES - 1:
+                    raise
+            self.sleep(2 ** n)
 
     def get(self, path, **params):
         if not (self.key or self.token):
@@ -36,8 +55,7 @@ class TMDB:
             headers["Authorization"] = "Bearer " + self.token
         url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
         try:
-            with self.open(urllib.request.Request(url, headers=headers), timeout=30) as r:
-                return json.load(r)
+            return self.fetch(urllib.request.Request(url, headers=headers), json.load)
         except OSError as e:
             raise TMDBError(f"TMDB {path}: {e}") from None
 
@@ -86,9 +104,9 @@ class TMDB:
             dest = os.path.join(folder, fp.lstrip("/"))
             if not os.path.exists(dest):
                 try:
-                    with self.open(urllib.request.Request(IMAGES + fp, headers={"User-Agent": UA}), timeout=30) as r, \
-                            open(dest + ".part", "wb") as f:
-                        f.write(r.read(10_000_000))
+                    data = self.fetch(urllib.request.Request(IMAGES + fp, headers={"User-Agent": UA}), lambda r: r.read(10_000_000))
+                    with open(dest + ".part", "wb") as f:
+                        f.write(data)
                     os.replace(dest + ".part", dest)
                 except OSError:
                     continue
