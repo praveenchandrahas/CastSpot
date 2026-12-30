@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np  # noqa: E402
 
 from castspot import cli  # noqa: E402
-from castspot.core import Castspot  # noqa: E402
+from castspot.core import CastSpot  # noqa: E402
 
 rng = np.random.default_rng(7)
 BASE = {pid: rng.normal(size=512) for pid in (1, 2, 3, 4)}
@@ -62,7 +62,7 @@ class Core(unittest.TestCase):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         self.engine, self.tmdb = Engine(), Tmdb()
-        self.spot = Castspot(home=d.name, engine=self.engine, tmdb=self.tmdb)
+        self.spot = CastSpot(home=d.name, engine=self.engine, tmdb=self.tmdb)
         self.spot.prepare("movie", 280)
 
     def test_prepare_once_per_actor(self):
@@ -106,7 +106,7 @@ class Cli(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.engine = Engine()
         self.engine.frames["f.jpg"] = [{"box": [0, 0, 80, 100], "vec": looks_like(3, 0.5)}]
-        self.spot = Castspot(home=d.name, engine=self.engine, tmdb=Tmdb())
+        self.spot = CastSpot(home=d.name, engine=self.engine, tmdb=Tmdb())
         p = mock.patch.object(cli, "_spot", lambda args: self.spot)
         p.start()
         self.addCleanup(p.stop)

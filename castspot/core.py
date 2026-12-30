@@ -1,6 +1,6 @@
-"""castspot: who's on screen, among a film's own cast.
+"""CastSpot: who's on screen, among a film's own cast.
 
-    spot = Castspot()                       # ~/.cache/castspot, InsightFace, TMDB from the environment
+    spot = CastSpot()                       # ~/.cache/castspot, InsightFace, TMDB from the environment
     spot.prepare("movie", 693134)           # the billed cast and a vector per portrait: once per film
     spot.who("frame.jpg", "movie", 693134)  # {"faces": [{"name", "character", "score", "box", "or"?}], ...}
 
@@ -21,7 +21,7 @@ def home_dir():
     return os.path.expanduser(os.environ.get("CASTSPOT_HOME") or "~/.cache/castspot")
 
 
-class Castspot:
+class CastSpot:
     def __init__(self, home=None, engine=None, tmdb=None):
         self.home = home or home_dir()
         self._engine, self.tmdb = engine, tmdb or TMDB()

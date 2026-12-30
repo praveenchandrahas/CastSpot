@@ -1,10 +1,10 @@
-castspot
+CastSpot
 Copyright 2026 Praveen Chandrahas
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-castspot uses, but does not include, InsightFace (https://github.com/deepinsight/insightface). InsightFace's code is
-MIT-licensed; its pretrained models, including buffalo_l, which castspot uses by default and InsightFace downloads at
+CastSpot uses, but does not include, InsightFace (https://github.com/deepinsight/insightface). InsightFace's code is
+MIT-licensed; its pretrained models, including buffalo_l, which CastSpot uses by default and InsightFace downloads at
 first use, are licensed for non-commercial research purposes only. Those models are not covered by this licence.
 
 Cast lists and portraits come from TMDB (https://www.themoviedb.org/). This product uses the TMDB API but is not

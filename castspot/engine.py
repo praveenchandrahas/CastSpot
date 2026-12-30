@@ -2,7 +2,7 @@
 the CPU with ONNX Runtime.
 
 RESEARCH USE ONLY. InsightFace's code is MIT-licensed, but its pretrained models, buffalo_l included, are for
-non-commercial research only (https://github.com/deepinsight/insightface#license). They are not part of castspot and
+non-commercial research only (https://github.com/deepinsight/insightface#license). They are not part of CastSpot and
 not covered by its Apache-2.0 licence: InsightFace downloads them onto your computer the first time they're needed.
 
 Any object with the same two methods can stand in for this one (tests do, and so could a model with a licence that
